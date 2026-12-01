@@ -1,0 +1,353 @@
+[
+  {
+    "id": 1,
+    "name": "Чашка «Петриківка»",
+    "category": "ceramics",
+    "price": 320,
+    "rating": 4.8,
+    "description": "Ручна розпис у стилі петриківського орнаменту, об'єм 300 мл.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-1-0/800/600",
+      "https://picsum.photos/seed/souvenir-1-1/1000/500",
+      "https://picsum.photos/seed/souvenir-1-2/640/900"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Глечик косівський",
+    "category": "ceramics",
+    "price": 540,
+    "rating": 4.6,
+    "description": "Традиційний глиняний глечик з геометричним візерунком.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-2-0/600/800",
+      "https://picsum.photos/seed/souvenir-2-1/700/700",
+      "https://picsum.photos/seed/souvenir-2-2/900/600"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Тарілка «Калина»",
+    "category": "ceramics",
+    "price": 410,
+    "rating": 4.4,
+    "description": "Декоративна тарілка діаметром 24 см, придатна для стіни.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-3-0/1000/500",
+      "https://picsum.photos/seed/souvenir-3-1/640/900",
+      "https://picsum.photos/seed/souvenir-3-2/800/600"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Набір для спецій",
+    "category": "ceramics",
+    "price": 690,
+    "rating": 4.7,
+    "description": "Три керамічні баночки з дерев'яними ложечками.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-4-0/700/700",
+      "https://picsum.photos/seed/souvenir-4-1/900/600",
+      "https://picsum.photos/seed/souvenir-4-2/600/800"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Свічник «Сонях»",
+    "category": "ceramics",
+    "price": 280,
+    "rating": 4.2,
+    "description": "Керамічний підсвічник з глазурованим соняшником.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-5-0/640/900",
+      "https://picsum.photos/seed/souvenir-5-1/800/600",
+      "https://picsum.photos/seed/souvenir-5-2/1000/500"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Вишиванка дитяча",
+    "category": "textile",
+    "price": 1250,
+    "rating": 4.9,
+    "description": "Лляна сорочка з вишивкою хрестиком, розміри 98-134.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-6-0/900/600",
+      "https://picsum.photos/seed/souvenir-6-1/600/800",
+      "https://picsum.photos/seed/souvenir-6-2/700/700"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Рушник обрядовий",
+    "category": "textile",
+    "price": 980,
+    "rating": 4.7,
+    "description": "Бавовняний рушник з ручною вишивкою, довжина 180 см.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-7-0/800/600",
+      "https://picsum.photos/seed/souvenir-7-1/1000/500",
+      "https://picsum.photos/seed/souvenir-7-2/640/900"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Хустка «Півонії»",
+    "category": "textile",
+    "price": 760,
+    "rating": 4.5,
+    "description": "Вовняна хустка з принтом у стилі Прикарпаття.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-8-0/600/800",
+      "https://picsum.photos/seed/souvenir-8-1/700/700",
+      "https://picsum.photos/seed/souvenir-8-2/900/600"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Сумка-шопер з вишивкою",
+    "category": "textile",
+    "price": 430,
+    "rating": 4.3,
+    "description": "Щільна бавовна, внутрішня кишеня на блискавці.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-9-0/1000/500",
+      "https://picsum.photos/seed/souvenir-9-1/640/900",
+      "https://picsum.photos/seed/souvenir-9-2/800/600"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Ґердан «Веселка»",
+    "category": "textile",
+    "price": 350,
+    "rating": 4.6,
+    "description": "Намисто з бісеру, виготовлене вручну.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-10-0/700/700",
+      "https://picsum.photos/seed/souvenir-10-1/900/600",
+      "https://picsum.photos/seed/souvenir-10-2/600/800"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Дошка для нарізання",
+    "category": "wood",
+    "price": 520,
+    "rating": 4.5,
+    "description": "Дубова дошка з випаленим орнаментом.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-11-0/640/900",
+      "https://picsum.photos/seed/souvenir-11-1/800/600",
+      "https://picsum.photos/seed/souvenir-11-2/1000/500"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Скринька різьблена",
+    "category": "wood",
+    "price": 1450,
+    "rating": 4.9,
+    "description": "Гуцульська скринька з традиційним різьбленням.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-12-0/900/600",
+      "https://picsum.photos/seed/souvenir-12-1/600/800",
+      "https://picsum.photos/seed/souvenir-12-2/700/700"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Ложка дерев'яна",
+    "category": "wood",
+    "price": 150,
+    "rating": 4.1,
+    "description": "Липова ложка, оброблена харчовим воском.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-13-0/800/600",
+      "https://picsum.photos/seed/souvenir-13-1/1000/500",
+      "https://picsum.photos/seed/souvenir-13-2/640/900"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Іграшка «Коник»",
+    "category": "wood",
+    "price": 260,
+    "rating": 4.4,
+    "description": "Дерев'яний коник-гойдалка для дитячої кімнати.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-14-0/600/800",
+      "https://picsum.photos/seed/souvenir-14-1/700/700",
+      "https://picsum.photos/seed/souvenir-14-2/900/600"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Рамка для фото",
+    "category": "wood",
+    "price": 330,
+    "rating": 4,
+    "description": "Рамка 15×20 з різьбленим візерунком.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-15-0/1000/500",
+      "https://picsum.photos/seed/souvenir-15-1/640/900",
+      "https://picsum.photos/seed/souvenir-15-2/800/600"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Сережки «Мальви»",
+    "category": "jewelry",
+    "price": 890,
+    "rating": 4.8,
+    "description": "Срібло 925, емаль, ручна робота.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-16-0/700/700",
+      "https://picsum.photos/seed/souvenir-16-1/900/600",
+      "https://picsum.photos/seed/souvenir-16-2/600/800"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Підвіска «Тризуб»",
+    "category": "jewelry",
+    "price": 1190,
+    "rating": 4.9,
+    "description": "Срібна підвіска на ланцюжку 50 см.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-17-0/640/900",
+      "https://picsum.photos/seed/souvenir-17-1/800/600",
+      "https://picsum.photos/seed/souvenir-17-2/1000/500"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Браслет шкіряний",
+    "category": "jewelry",
+    "price": 470,
+    "rating": 4.2,
+    "description": "Натуральна шкіра з металевими вставками.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-18-0/900/600",
+      "https://picsum.photos/seed/souvenir-18-1/600/800",
+      "https://picsum.photos/seed/souvenir-18-2/700/700"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Намисто «Калина»",
+    "category": "jewelry",
+    "price": 640,
+    "rating": 4.6,
+    "description": "Скляні кульки червоного кольору на шовковій нитці.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-19-0/800/600",
+      "https://picsum.photos/seed/souvenir-19-1/1000/500",
+      "https://picsum.photos/seed/souvenir-19-2/640/900"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Магніт «Київ»",
+    "category": "magnets",
+    "price": 90,
+    "rating": 4,
+    "description": "Керамічний магніт із силуетом Лаври.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-20-0/600/800",
+      "https://picsum.photos/seed/souvenir-20-1/700/700",
+      "https://picsum.photos/seed/souvenir-20-2/900/600"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Набір листівок",
+    "category": "magnets",
+    "price": 120,
+    "rating": 4.3,
+    "description": "Десять листівок з ілюстраціями українських міст.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-21-0/1000/500",
+      "https://picsum.photos/seed/souvenir-21-1/640/900",
+      "https://picsum.photos/seed/souvenir-21-2/800/600"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Магніт «Львів»",
+    "category": "magnets",
+    "price": 90,
+    "rating": 4.1,
+    "description": "Об'ємний магніт із площею Ринок.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-22-0/700/700",
+      "https://picsum.photos/seed/souvenir-22-1/900/600",
+      "https://picsum.photos/seed/souvenir-22-2/600/800"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Закладка для книжок",
+    "category": "magnets",
+    "price": 60,
+    "rating": 3.9,
+    "description": "Шкіряна закладка з тисненням.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-23-0/640/900",
+      "https://picsum.photos/seed/souvenir-23-1/800/600",
+      "https://picsum.photos/seed/souvenir-23-2/1000/500"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Мед липовий",
+    "category": "food",
+    "price": 240,
+    "rating": 4.8,
+    "description": "Натуральний мед, банка 500 г.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-24-0/900/600",
+      "https://picsum.photos/seed/souvenir-24-1/600/800",
+      "https://picsum.photos/seed/souvenir-24-2/700/700"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Трав'яний чай «Карпати»",
+    "category": "food",
+    "price": 180,
+    "rating": 4.7,
+    "description": "Суміш м'яти, чебрецю та материнки, 50 г.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-25-0/800/600",
+      "https://picsum.photos/seed/souvenir-25-1/1000/500",
+      "https://picsum.photos/seed/souvenir-25-2/640/900"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Горіхова паста",
+    "category": "food",
+    "price": 310,
+    "rating": 4.5,
+    "description": "Паста з карпатського ліщинового горіха, 250 г.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-26-0/600/800",
+      "https://picsum.photos/seed/souvenir-26-1/700/700",
+      "https://picsum.photos/seed/souvenir-26-2/900/600"
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Сироп бузиновий",
+    "category": "food",
+    "price": 210,
+    "rating": 4.2,
+    "description": "Домашній сироп, пляшка 350 мл.",
+    "images": [
+      "https://picsum.photos/seed/souvenir-27-0/1000/500",
+      "https://picsum.photos/seed/souvenir-27-1/640/900",
+      "https://picsum.photos/seed/souvenir-27-2/800/600"
+    ]
+  }
+]
