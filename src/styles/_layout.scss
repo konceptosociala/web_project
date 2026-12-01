@@ -1,0 +1,79 @@
+@use "variables" as v;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+
+  &__body {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  &__main {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  &__crumbs {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--bs-border-color);
+    background: var(--bs-body-bg);
+  }
+}
+
+.content {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 1.25rem 1rem 2rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.side-toggle {
+  display: none;
+
+  @media (max-width: #{v.$mobile-breakpoint - 1px}) {
+    display: inline-block;
+  }
+}
+
+.backdrop {
+  display: none;
+
+  @media (max-width: #{v.$mobile-breakpoint - 1px}) {
+    &.is-visible {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      display: block;
+      background: v.$overlay-bg;
+    }
+  }
+}

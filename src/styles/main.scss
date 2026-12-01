@@ -1,0 +1,10 @@
+@use "bootstrap/scss/bootstrap" with (
+  $primary: #b5532a,
+  $font-family-sans-serif: (system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif),
+  $enable-shadows: false
+);
+@use "layout";
+@use "header";
+@use "slider";
+@use "side-menu";
+@use "components";

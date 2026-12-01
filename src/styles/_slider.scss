@@ -1,0 +1,88 @@
+.slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #2b1d14;
+
+  &__track,
+  &__slide {
+    position: absolute;
+    inset: 0;
+  }
+
+  &__slide {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+
+    &.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__caption {
+    position: absolute;
+    bottom: 1.6rem;
+    left: 1rem;
+    max-width: min(36rem, 80%);
+    padding: 0.5rem 0.9rem;
+    border-radius: 0.375rem;
+    background: rgba(20, 14, 10, 0.55);
+    color: #fff;
+  }
+
+  &__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    width: 2.4rem;
+    height: 2.4rem;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 50%;
+    background: rgba(20, 14, 10, 0.5);
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &--prev {
+      left: 0.5rem;
+    }
+
+    &--next {
+      right: 0.5rem;
+    }
+  }
+
+  &__dots {
+    position: absolute;
+    right: 1rem;
+    bottom: 0.6rem;
+    z-index: 3;
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  &__dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    padding: 0;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+
+    &.is-active {
+      background: #fff;
+    }
+  }
+}
