@@ -8,11 +8,13 @@ import Data.Session as Session exposing (Session)
 import Html exposing (Html, div, h1, text)
 import Html.Attributes exposing (class)
 
+
 type alias Config msg =
     { onFavorite : Int -> msg
     , onAddToCart : Int -> msg
     , onRetry : msg
     }
+
 
 view : Config msg -> Session -> Remote (List Product) -> Html msg
 view config session products =

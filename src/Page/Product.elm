@@ -3,11 +3,12 @@ module Page.Product exposing (Config, view)
 import Component.Share as Share
 import Data.Category as Category
 import Data.Format as Format
-import Data.Product exposing (Product)
+import Data.Product as Product exposing (Product)
 import Data.Session as Session exposing (Session)
 import Html exposing (Html, button, div, h1, img, p, span, text)
 import Html.Attributes exposing (alt, attribute, class, src, type_)
 import Html.Events exposing (onClick)
+
 
 type alias Config msg =
     { onFavorite : Int -> msg
@@ -15,11 +16,19 @@ type alias Config msg =
     , onOpenImage : String -> msg
     }
 
+
 view : Config msg -> Session -> String -> Product -> Html msg
 view config session pageUrl product =
     let
         favorite =
             Session.isFavorite product.id session
+
+        images =
+            if List.isEmpty product.images then
+                [ Product.placeholderImage ]
+
+            else
+                product.images
     in
     div [ class "product-page" ]
         [ div [ class "row g-4" ]
@@ -30,7 +39,7 @@ view config session pageUrl product =
                             button [ type_ "button", class "gallery__item", onClick (config.onOpenImage image) ]
                                 [ img [ src image, alt product.name, attribute "loading" "lazy" ] [] ]
                         )
-                        product.images
+                        images
                     )
                 ]
             , div [ class "col-12 col-lg-5" ]

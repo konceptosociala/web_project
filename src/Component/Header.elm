@@ -6,6 +6,7 @@ import Html.Attributes exposing (attribute, class, classList, href, type_)
 import Html.Events exposing (onClick)
 import Route exposing (Route)
 
+
 type alias Config msg =
     { route : Route
     , slider : Html msg
@@ -17,6 +18,7 @@ type alias Config msg =
     , onToggleNav : msg
     , onToggleDropdown : String -> msg
     }
+
 
 view : Config msg -> Html msg
 view config =
@@ -59,10 +61,12 @@ view config =
             ]
         ]
 
+
 catalogItems : List ( String, Route )
 catalogItems =
-    ( "Усі сувеніри", Route.Catalog Nothing )
-        :: List.map (\category -> ( category.label, Route.Catalog (Just category.id) )) Category.all
+    ( "Усі сувеніри", Route.catalog Nothing )
+        :: List.map (\category -> ( category.label, Route.catalog (Just category.id) )) Category.all
+
 
 link : Config msg -> String -> Route -> Html msg
 link config label route =
@@ -70,10 +74,11 @@ link config label route =
         [ a
             [ href (Route.href route)
             , class "main-menu__link"
-            , classList [ ( "is-active", route == config.route ) ]
+            , classList [ ( "is-active", Route.isActive config.route route ) ]
             ]
             [ text label ]
         ]
+
 
 dropdown : Config msg -> String -> String -> List ( String, Route ) -> Html msg
 dropdown config key label items =
@@ -108,6 +113,7 @@ dropdown config key label items =
                 items
             )
         ]
+
 
 counter : String -> String -> Int -> Route -> Html msg
 counter symbol label count route =

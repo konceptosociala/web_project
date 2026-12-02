@@ -1,10 +1,12 @@
 module Data.Slide exposing (Slide, all)
 
+
 type alias Slide =
     { image : String
     , title : String
     , text : String
     }
+
 
 all : List Slide
 all =

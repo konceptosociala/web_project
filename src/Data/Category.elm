@@ -1,9 +1,11 @@
 module Data.Category exposing (Category, all, label)
 
+
 type alias Category =
     { id : String
     , label : String
     }
+
 
 all : List Category
 all =
@@ -14,6 +16,7 @@ all =
     , { id = "magnets", label = "Магніти та листівки" }
     , { id = "food", label = "Смаколики" }
     ]
+
 
 label : String -> String
 label id =

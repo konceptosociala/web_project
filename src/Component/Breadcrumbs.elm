@@ -4,6 +4,7 @@ import Html exposing (Html, a, li, nav, ol, text)
 import Html.Attributes exposing (attribute, class, href)
 import Route exposing (Route)
 
+
 view : List ( String, Route ) -> Html msg
 view items =
     let
@@ -14,6 +15,7 @@ view items =
         [ ol [ class "breadcrumb mb-0" ]
             (List.indexedMap (item lastIndex) items)
         ]
+
 
 item : Int -> Int -> ( String, Route ) -> Html msg
 item lastIndex index ( label, route ) =

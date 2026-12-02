@@ -3,6 +3,7 @@ module Page.Contacts exposing (view)
 import Html exposing (Html, address, div, h1, node, p, text)
 import Html.Attributes exposing (attribute, class)
 
+
 view : Html msg
 view =
     div []

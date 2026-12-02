@@ -4,6 +4,7 @@ import Html exposing (Html, a, div, span, text)
 import Html.Attributes exposing (attribute, class, href, rel, target)
 import Url
 
+
 view : String -> String -> Html msg
 view pageUrl title =
     let
@@ -19,6 +20,7 @@ view pageUrl title =
         , link "Telegram" ("https://t.me/share/url?url=" ++ encodedUrl ++ "&text=" ++ encodedTitle)
         , link "X" ("https://twitter.com/intent/tweet?url=" ++ encodedUrl ++ "&text=" ++ encodedTitle)
         ]
+
 
 link : String -> String -> Html msg
 link label url =

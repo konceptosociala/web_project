@@ -9,6 +9,7 @@ import NoUnused.Patterns
 import NoUnused.Variables
 import Review.Rule exposing (Rule)
 
+
 config : List Rule
 config =
     [ NoUnused.CustomTypeConstructors.rule []

@@ -2,3 +2,5 @@ node_modules
 dist
 elm-stuff
 review/elm-stuff
+.env
+.env.local

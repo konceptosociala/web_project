@@ -3,6 +3,7 @@ module Api exposing (getProducts)
 import Data.Product as Product exposing (Product)
 import Http
 
+
 getProducts : (Result Http.Error (List Product) -> msg) -> Cmd msg
 getProducts toMsg =
     Http.request

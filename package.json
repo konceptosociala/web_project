@@ -7,14 +7,17 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "eslint . && elm-review"
+    "format": "elm-format --yes src review/src",
+    "lint": "eslint . && elm-format --validate src review/src && elm-review"
   },
   "dependencies": {
     "bootstrap": "^5.3.9",
+    "firebase": "^11.10.0",
     "leaflet": "^1.9.4"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "elm-format": "^0.8.8",
     "elm-review": "^2.13.5",
     "eslint": "^9.39.5",
     "globals": "^17.14.0",

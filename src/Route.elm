@@ -1,33 +1,59 @@
-module Route exposing (Route(..), crumbs, fromUrl, href)
+module Route exposing (CatalogQuery, Route(..), catalog, crumbs, fromUrl, href, isActive)
 
 import Data.Category as Category
 import Url exposing (Url)
+import Url.Builder as Builder
 import Url.Parser as Parser exposing ((</>), (<?>), Parser, int, map, oneOf, s, top)
 import Url.Parser.Query as Query
+
 
 type Route
     = Home
     | About
-    | Catalog (Maybe String)
+    | Catalog CatalogQuery
     | Product Int
     | Gallery
     | Favorites
     | Cart
+    | Checkout
+    | Orders
     | Contacts
     | NotFound
+
+
+type alias CatalogQuery =
+    { category : Maybe String
+    , page : Int
+    }
+
+
+catalog : Maybe String -> Route
+catalog category =
+    Catalog { category = category, page = 1 }
+
 
 parser : Parser (Route -> a) a
 parser =
     oneOf
         [ map Home top
         , map About (s "about")
-        , map Catalog (s "catalog" <?> Query.string "category")
+        , map (\category page -> Catalog { category = category, page = page })
+            (s "catalog" <?> Query.string "category" <?> pageQuery)
         , map Product (s "product" </> int)
         , map Gallery (s "gallery")
         , map Favorites (s "favorites")
         , map Cart (s "cart")
+        , map Checkout (s "checkout")
+        , map Orders (s "orders")
         , map Contacts (s "contacts")
         ]
+
+
+pageQuery : Query.Parser Int
+pageQuery =
+    Query.int "page"
+        |> Query.map (Maybe.map (max 1) >> Maybe.withDefault 1)
+
 
 fromUrl : Url -> Route
 fromUrl url =
@@ -47,6 +73,7 @@ fromUrl url =
         |> Parser.parse parser
         |> Maybe.withDefault NotFound
 
+
 href : Route -> String
 href route =
     case route of
@@ -56,11 +83,18 @@ href route =
         About ->
             "#/about"
 
-        Catalog Nothing ->
+        Catalog query ->
             "#/catalog"
+                ++ Builder.toQuery
+                    (List.filterMap identity
+                        [ Maybe.map (Builder.string "category") query.category
+                        , if query.page > 1 then
+                            Just (Builder.int "page" query.page)
 
-        Catalog (Just category) ->
-            "#/catalog?category=" ++ Url.percentEncode category
+                          else
+                            Nothing
+                        ]
+                    )
 
         Product id ->
             "#/product/" ++ String.fromInt id
@@ -74,11 +108,28 @@ href route =
         Cart ->
             "#/cart"
 
+        Checkout ->
+            "#/checkout"
+
+        Orders ->
+            "#/orders"
+
         Contacts ->
             "#/contacts"
 
         NotFound ->
             "#/"
+
+
+isActive : Route -> Route -> Bool
+isActive current target =
+    case ( current, target ) of
+        ( Catalog a, Catalog b ) ->
+            a.category == b.category
+
+        _ ->
+            current == target
+
 
 crumbs : (Int -> Maybe String) -> Route -> List ( String, Route )
 crumbs productName route =
@@ -90,14 +141,16 @@ crumbs productName route =
                 About ->
                     [ ( "Про крамницю", About ) ]
 
-                Catalog Nothing ->
-                    [ ( "Каталог", Catalog Nothing ) ]
+                Catalog { category } ->
+                    case category of
+                        Nothing ->
+                            [ ( "Каталог", catalog Nothing ) ]
 
-                Catalog (Just category) ->
-                    [ ( "Каталог", Catalog Nothing ), ( Category.label category, route ) ]
+                        Just id ->
+                            [ ( "Каталог", catalog Nothing ), ( Category.label id, catalog category ) ]
 
                 Product id ->
-                    [ ( "Каталог", Catalog Nothing )
+                    [ ( "Каталог", catalog Nothing )
                     , ( productName id |> Maybe.withDefault "Товар", route )
                     ]
 
@@ -109,6 +162,12 @@ crumbs productName route =
 
                 Cart ->
                     [ ( "Кошик", Cart ) ]
+
+                Checkout ->
+                    [ ( "Кошик", Cart ), ( "Оформлення замовлення", Checkout ) ]
+
+                Orders ->
+                    [ ( "Мої замовлення", Orders ) ]
 
                 Contacts ->
                     [ ( "Контакти", Contacts ) ]

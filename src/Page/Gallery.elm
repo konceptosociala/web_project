@@ -7,10 +7,12 @@ import Html exposing (Html, button, div, h1, img, text)
 import Html.Attributes exposing (alt, attribute, class, src, type_)
 import Html.Events exposing (onClick)
 
+
 type alias Config msg =
     { onOpenImage : String -> msg
     , onRetry : msg
     }
+
 
 view : Config msg -> Remote (List Product) -> Html msg
 view config products =
@@ -31,7 +33,8 @@ view config products =
                     )
         ]
 
+
 tile : Config msg -> ( String, String ) -> Html msg
 tile config ( name, image ) =
     button [ type_ "button", class "gallery__item", attribute "aria-label" ("Відкрити: " ++ name), onClick (config.onOpenImage image) ]
-        [ img [ src image, alt name, attribute "loading" "lazy" ] [] ]
+        [ img [ src image, alt name, attribute "loading" "lazy", attribute "decoding" "async" ] [] ]

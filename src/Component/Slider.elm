@@ -5,12 +5,14 @@ import Html exposing (Html, button, div, h2, img, p, text)
 import Html.Attributes exposing (alt, attribute, class, classList, src, type_)
 import Html.Events exposing (onClick)
 
+
 type alias Config msg =
     { index : Int
     , onPrev : msg
     , onNext : msg
     , onSelect : Int -> msg
     }
+
 
 view : Config msg -> List Slide -> Html msg
 view config slides =
@@ -20,6 +22,7 @@ view config slides =
         , button [ type_ "button", class "slider__arrow slider__arrow--next", attribute "aria-label" "Наступний слайд", onClick config.onNext ] [ text "›" ]
         , div [ class "slider__dots" ] (List.indexedMap (dot config) slides)
         ]
+
 
 slide : Int -> Int -> Slide -> Html msg
 slide current index data =
@@ -51,6 +54,7 @@ slide current index data =
             , p [ class "mb-0" ] [ text data.text ]
             ]
         ]
+
 
 dot : Config msg -> Int -> Slide -> Html msg
 dot config index _ =

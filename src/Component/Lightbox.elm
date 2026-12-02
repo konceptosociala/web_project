@@ -4,6 +4,7 @@ import Html exposing (Html, button, div, img, text)
 import Html.Attributes exposing (alt, attribute, class, src, type_)
 import Html.Events exposing (onClick)
 
+
 view : msg -> Maybe String -> Html msg
 view onClose maybeImage =
     case maybeImage of

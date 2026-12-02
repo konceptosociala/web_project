@@ -4,11 +4,13 @@ import Html exposing (Html, button, li, nav, span, text, ul)
 import Html.Attributes exposing (attribute, class, disabled, type_)
 import Html.Events exposing (onClick)
 
+
 type alias Config msg =
     { page : Int
     , pages : Int
     , onPage : Int -> msg
     }
+
 
 view : Config msg -> Html msg
 view config =
@@ -24,6 +26,7 @@ view config =
                 )
             ]
 
+
 step : Config msg -> String -> String -> Int -> Bool -> Html msg
 step config symbol label target isDisabled =
     li [ class "page-item", pageItemState isDisabled ]
@@ -37,6 +40,7 @@ step config symbol label target isDisabled =
             [ text symbol ]
         ]
 
+
 pageItemState : Bool -> Html.Attribute msg
 pageItemState isDisabled =
     class
@@ -46,6 +50,7 @@ pageItemState isDisabled =
          else
             ""
         )
+
 
 item : Config msg -> Maybe Int -> Html msg
 item config entry =
@@ -73,6 +78,7 @@ item config entry =
                     [ text (String.fromInt number) ]
                 ]
 
+
 visible : Int -> Int -> List (Maybe Int)
 visible page pages =
     List.range (page - 1) (page + 1)
@@ -81,6 +87,7 @@ visible page pages =
         |> List.sort
         |> unique
         |> withGaps
+
 
 unique : List Int -> List Int
 unique =
@@ -98,6 +105,7 @@ unique =
                     [ number ]
         )
         []
+
 
 withGaps : List Int -> List (Maybe Int)
 withGaps numbers =

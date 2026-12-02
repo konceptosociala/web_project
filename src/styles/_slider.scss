@@ -1,3 +1,5 @@
+@use "variables" as v;
+
 .slider {
   position: relative;
   width: 100%;
@@ -31,12 +33,28 @@
   &__caption {
     position: absolute;
     bottom: 1.6rem;
-    left: 1rem;
+    left: 3.5rem;
     max-width: min(36rem, 80%);
     padding: 0.5rem 0.9rem;
     border-radius: 0.375rem;
     background: rgba(20, 14, 10, 0.55);
     color: #fff;
+
+    @media (max-width: #{v.$mobile-breakpoint - 1px}) {
+      bottom: 0.5rem;
+      left: 0.5rem;
+      max-width: calc(100% - 5rem);
+      padding: 0.3rem 0.6rem;
+
+      h2 {
+        margin: 0 !important;
+        font-size: 0.95rem;
+      }
+
+      p {
+        display: none;
+      }
+    }
   }
 
   &__arrow {

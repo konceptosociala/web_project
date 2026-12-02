@@ -2,10 +2,12 @@ module Data.Remote exposing (Remote(..), fromResult)
 
 import Http
 
+
 type Remote a
     = Loading
     | Failed String
     | Loaded a
+
 
 fromResult : Result Http.Error a -> Remote a
 fromResult result =
@@ -15,6 +17,7 @@ fromResult result =
 
         Err error ->
             Failed (errorMessage error)
+
 
 errorMessage : Http.Error -> String
 errorMessage error =

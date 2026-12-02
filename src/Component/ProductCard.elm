@@ -2,17 +2,19 @@ module Component.ProductCard exposing (Config, view)
 
 import Data.Category as Category
 import Data.Format as Format
-import Data.Product exposing (Product)
+import Data.Product as Product exposing (Product)
 import Data.Session as Session exposing (Session)
 import Html exposing (Html, a, article, button, div, h3, img, span, text)
 import Html.Attributes exposing (alt, attribute, class, href, src, type_)
 import Html.Events exposing (onClick)
 import Route
 
+
 type alias Config msg =
     { onFavorite : Int -> msg
     , onAddToCart : Int -> msg
     }
+
 
 view : Config msg -> Session -> Product -> Html msg
 view config session product =
@@ -23,7 +25,7 @@ view config session product =
     article [ class "product-card card h-100" ]
         [ a [ href (Route.href (Route.Product product.id)), class "product-card__media" ]
             [ img
-                [ src (List.head product.images |> Maybe.withDefault "")
+                [ src (Product.cover product)
                 , alt product.name
                 , attribute "loading" "lazy"
                 , class "card-img-top"
@@ -33,7 +35,7 @@ view config session product =
         , div [ class "card-body d-flex flex-column" ]
             [ span [ class "badge text-bg-light align-self-start mb-2" ] [ text (Category.label product.category) ]
             , h3 [ class "h6 card-title" ]
-                [ a [ href (Route.href (Route.Product product.id)), class "stretched-link-off text-reset text-decoration-none" ]
+                [ a [ href (Route.href (Route.Product product.id)), class "text-reset text-decoration-none" ]
                     [ text product.name ]
                 ]
             , div [ class "d-flex justify-content-between align-items-center mt-auto pt-2" ]

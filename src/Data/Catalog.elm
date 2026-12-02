@@ -10,11 +10,13 @@ module Data.Catalog exposing
 
 import Data.Product exposing (Product)
 
+
 type Sort
     = NameAsc
     | PriceAsc
     | PriceDesc
     | RatingDesc
+
 
 type alias Query =
     { search : String
@@ -23,6 +25,7 @@ type alias Query =
     , page : Int
     }
 
+
 type alias Page =
     { items : List Product
     , total : Int
@@ -30,9 +33,11 @@ type alias Page =
     , pages : Int
     }
 
+
 perPage : Int
 perPage =
     10
+
 
 sortOptions : List ( Sort, String )
 sortOptions =
@@ -41,6 +46,7 @@ sortOptions =
     , ( PriceDesc, "Спершу дорожчі" )
     , ( RatingDesc, "За рейтингом" )
     ]
+
 
 sortToString : Sort -> String
 sortToString sort =
@@ -57,6 +63,7 @@ sortToString sort =
         RatingDesc ->
             "rating"
 
+
 sortFromString : String -> Sort
 sortFromString value =
     sortOptions
@@ -64,6 +71,7 @@ sortFromString value =
         |> List.filter (\sort -> sortToString sort == value)
         |> List.head
         |> Maybe.withDefault NameAsc
+
 
 run : Query -> List Product -> Page
 run query products =
@@ -102,6 +110,7 @@ run query products =
     , page = page
     , pages = pages
     }
+
 
 sortBy : Sort -> List Product -> List Product
 sortBy sort products =

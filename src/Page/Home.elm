@@ -9,11 +9,13 @@ import Html exposing (Html, a, div, h1, h2, p, section, text)
 import Html.Attributes exposing (class, href)
 import Route
 
+
 type alias Config msg =
     { onFavorite : Int -> msg
     , onAddToCart : Int -> msg
     , onRetry : msg
     }
+
 
 view : Config msg -> Session -> Remote (List Product) -> Html msg
 view config session products =
@@ -21,7 +23,7 @@ view config session products =
         [ section [ class "mb-4" ]
             [ h1 [ class "h2" ] [ text "Ласкаво просимо!" ]
             , p [ class "lead" ] [ text "Українські сувеніри, виготовлені вручну: кераміка, текстиль, різьба та смаколики." ]
-            , a [ href (Route.href (Route.Catalog Nothing)), class "btn btn-primary" ] [ text "Перейти до каталогу" ]
+            , a [ href (Route.href (Route.catalog Nothing)), class "btn btn-primary" ] [ text "Перейти до каталогу" ]
             ]
         , section []
             [ h2 [ class "h4 mb-3" ] [ text "Найвище оцінені" ]
